@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .register-container {
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .register-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .btn-register {
+        width: 100%;
+        border-radius: 8px;
+        background: black;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn-register:hover {
+        background: #333;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 15px;
+    }
+    form {
+        max-width: 400px;
+        margin: auto;
+    }
+</style>
+
+<div class="container">
+    <div class="register-container">
+    <div class="row justify-content-center">
+
+        {% include  'includes/alerts.html' %}
+        <h2 class="text-center">sign Up</h2>
+            <form action="{% url 'register' %}" method="POST">
+            {% csrf_token %}
+                <div class="row">
+                <!-- Firstname -->
+            <div class="form-group col-md-6">
+                <label>First Name</label>
+                {{form.first_name}}
+            </div>
+                <!-- Lastname -->
+                <div class="form-group col-md-6">
+                <label>Last Name</label>
+                {{form.last_name}}
+             <!-- Username -->
+            </div>
+            <div class="form-group col-md-6">
+                <label>Email Address</label>
+                {{ form.email }}
+                <small class="form-text text-muted">We'll never share your email with anyone else.</small>
+            </div>
+                <div class="form row">
+                <div class="form-group col-md-6">
+                    <label>Phone Number</label>
+                    {{ form.phone_number }}
+                </div>
+                    </div>
+                <!-- Password -->
+
+                <div class="form-group col-md-6">
+                    <label>Create Password</label>
+                    {{ form.password }}
+
+                </div>
+
+
+            <!-- Confirm Password -->
+                <div class="form-group col-md-6">
+                    <label>Confirm Password</label>
+                    {{ form.confirm_password }}
+                </div>
+                </div>
+
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-register">Create Account</button>
+
+        </form>
+
+
+        <!-- Error Messages -->
+        {% if form.errors %}
+            <div class="alert alert-danger mt-3">
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+</div>
+    </div>
+
+
+{% endblock %}

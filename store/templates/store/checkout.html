@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<form method="POST" action="{% url 'place_order' %}">
+    {% csrf_token %}
+
+    <div class="container">
+        <div class="row">
+
+            <!-- LEFT SIDE: BILLING -->
+            <div class="col-md-6">
+                <h3>Billing Address</h3>
+
+                <input type="text" name="first_name" placeholder="First Name" required class="form-control mb-2">
+                <input type="text" name="last_name" placeholder="Last Name" required class="form-control mb-2">
+                <input type="email" name="email" placeholder="Email" required class="form-control mb-2">
+                <input type="text" name="address" placeholder="Address" required class="form-control mb-2">
+                <input type="text" name="city" placeholder="City" required class="form-control mb-2">
+                <input type="text" name="country" placeholder="Country" required class="form-control mb-2">
+                <input type="text" name="zip_code" placeholder="ZIP Code" required class="form-control mb-2">
+                <input type="text" name="phone" placeholder="Telephone" required class="form-control mb-2">
+            </div>
+
+            <!-- RIGHT SIDE: ORDER -->
+            <div class="col-md-6">
+                <h3>Your Order</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                {{ item.product.product_name }} × {{ item.quantity }}
+                            </td>
+                            <td>
+                                ₹ {{ item.product.price|floatformat:2 }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                        <tr>
+                            <td><strong>Shipping</strong></td>
+                            <td>Free</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td><strong>₹ {{ total }}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Hidden total -->
+                <input type="hidden" name="total" value="{{ total }}">
+
+                <!-- Terms -->
+                <div class="mb-2">
+                    <input type="checkbox" required> I accept terms & conditions
+                </div>
+
+                <!-- Button -->
+                <button type="submit" class="btn btn-danger">
+                    PLACE ORDER
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+</form>
+
+{% endblock %}

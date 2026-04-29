@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            font-size: 14px;
+        }
+
+        .header {
+            text-align: center;
+        }
+
+        .logo {
+            width: 120px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .box {
+            width: 48%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <!-- Company Logo -->
+    <img src="https://via.placeholder.com/120x50?text=LuckyShop" class="logo">
+    <h2>LuckyShop Invoice</h2>
+</div>
+
+<div class="top-section">
+
+    <div class="box">
+        <p><strong>Invoice No:</strong> INV-{{ order.id }}</p>
+        <p><strong>Order No:</strong> {{ order.order_number }}</p>
+        <p><strong>Date:</strong> {{ order.created_at }}</p>
+        <p><strong>Payment Status:</strong> {{ order.status }}</p>
+    </div>
+
+    <div class="box">
+        <p><strong>Customer:</strong> {{ order.first_name }} {{ order.last_name }}</p>
+        <p><strong>Email:</strong> {{ order.email }}</p>
+        <p><strong>Address:</strong> {{ order.address }}, {{ order.city }}</p>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- GST Info -->
+<p><strong>GST No:</strong> 08ABCDE1234F1Z5</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in order_items %}
+        <tr>
+            <td>{{ item.product.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹ {{ item.product_price }}</td>
+            <td>₹ {{ item.quantity|floatformat:0|add:item.product_price }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="total">
+    <strong>Grand Total: ₹ {{ order.order_total }}</strong>
+</div>
+
+<div class="footer">
+    <p>Thank you for shopping with LuckyShop 🙏</p>
+</div>
+
+</body>
+</html>
